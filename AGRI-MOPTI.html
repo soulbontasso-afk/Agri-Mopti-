@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AGRI-MOPTI</title>
+<meta name="claude:search" content="Logiciel de gestion administrative et de suivi agricole pour la Direction Régionale de l’Agriculture de Mopti. On y enregistre le personnel, le courrier, les missions, les activités et les campagnes agricoles (superficies, production, rendement), avec tableaux de bord, graphiques et exports. Fonctionne en français et en anglais, sur téléphone comme sur ordinateur.">
+<style>
+:root{--g:#176b3a;--hd:#176b3a;--g2:#e6f1ea;--bg:#f3f6f4;--ink:#18231c;--mu:#647168;--ln:#dfe7e1;--card:#fff;--red:#b42318;--bar:#2f9a5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--g:#6fd09a;--hd:#0f3d24;--g2:#1c3326;--bg:#0f1712;--ink:#e6efe9;--mu:#9bab9f;--ln:#26362c;--card:#16211a;--red:#ff8a80;--bar:#4fbf7f}}
+:root[data-theme="dark"]{--g:#6fd09a;--hd:#0f3d24;--g2:#1c3326;--bg:#0f1712;--ink:#e6efe9;--mu:#9bab9f;--ln:#26362c;--card:#16211a;--red:#ff8a80;--bar:#4fbf7f}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:10}
+header{background:var(--hd);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:9}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:40px;height:40px;border:1px solid #ffffff80;border-radius:10px;display:grid;place-items:center;font-size:22px}
+.brand strong{display:block;font-size:17px}.brand small{opacity:.85;font-size:12px}
+button,select,input,textarea{font:inherit}
+button{border:0;border-radius:8px;padding:9px 12px;cursor:pointer;background:var(--g);color:var(--card)}
+button.s{background:var(--g2);color:var(--g)}button.d{background:transparent;color:var(--red);border:1px solid var(--red)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+select,input,textarea{border:1px solid var(--ln);border-radius:8px;padding:9px;background:var(--card);color:var(--ink);width:100%}
+header select{width:auto;max-width:130px}
+.layout{display:grid;grid-template-columns:220px 1fr}
+nav{background:var(--card);border-right:1px solid var(--ln);padding:14px 10px}
+nav button{display:flex;gap:10px;width:100%;text-align:left;margin:3px 0;background:transparent;color:var(--ink)}
+nav button.on{background:var(--g2);color:var(--g);font-weight:650}
+main{padding:20px;max-width:1300px;width:100%;margin:auto;min-width:0}
+h1{font-size:24px;margin:0}h2{font-size:17px;margin:0 0 12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.mu{color:var(--mu);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.card,.panel{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:15px}
+.panel{margin-top:14px}.num{font-size:26px;font-weight:750;color:var(--g)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bar{display:grid;grid-template-columns:110px 1fr 70px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.bar i{display:block;height:14px;border-radius:4px;background:var(--bar)}.bar b{text-align:right;font-weight:600}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tb input,.tb select{max-width:260px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--ln);font-size:13px;white-space:nowrap}th{color:var(--mu);font-weight:600}
+.empty{padding:26px;text-align:center;color:var(--mu)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{font-size:13px;color:var(--mu)}label input,label select{margin-top:5px;color:var(--ink)}
+.fa{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+.note{background:var(--g2);border-radius:10px;padding:11px;font-size:13px;margin:12px 0}
+textarea{min-height:140px;font:12px/1.4 ui-monospace,Menlo,monospace}
+.acts{display:flex;gap:6px}.acts button{padding:5px 9px;font-size:12px}
+@media print{header,nav,.tb,.acts,button,body::before{display:none!important}.layout{display:block}body{background:#fff;color:#000}.card,.panel{border-color:#999}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--ln);padding:6px}nav button{width:auto;white-space:nowrap;font-size:13px}.cards{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}main{padding:14px}}
+@media(max-width:520px){form{grid-template-columns:1fr}.fa{grid-column:1}.brand small{display:none}.bar{grid-template-columns:84px 1fr 62px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><div class="logo">🌾</div><div><strong>AGRI-MOPTI</strong><small id="sub"></small></div></div>
+<select id="lang" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option></select>
+</header>
+<div class="layout"><nav id="nav"></nav><main id="main"></main></div>
+<script>
+const K=["personnel","courriers","missions","activites","agriculture","calendrier","intrants","produits"];
+const SO=["Programmée","En cours","Réalisée"];
+const F={
+personnel:[["name"],["service"],["function"],["phone","tel"]],
+courriers:[["type","select",["Arrivée","Départ"]],["date","date"],["sender"],["subject"],["status","select",["En attente","En traitement","Traité","Validé"]]],
+missions:[["purpose"],["destination"],["start","date"],["end","date"],["responsible"],["status","select",SO]],
+activites:[["subject"],["service"],["responsible"],["date","date"],["status","select",[...SO,"Non réalisée"]]],
+agriculture:[["campaign"],["circle"],["commune"],["locality"],["crop"],["area","number"],["production","number"]],
+calendrier:[["campaign"],["crop"],["operation","select",["Préparation du sol","Semis","Sarclage","Fertilisation","Traitement","Récolte"]],["startD","date"],["endD","date"],["circle"],["status","select",SO]],
+produits:[["product"],["kind","select",["Semences","Engrais","Pesticides","Matériel"]],["unit","select",["kg","sacs","litres","unités"]],["alert","number"]],
+intrants:[["move","select",["Entrée","Sortie"]],["kind","select",["Semences","Engrais","Pesticides","Matériel"]],["product"],["qty","number"],["unit","select",["kg","sacs","litres","unités"]],["campaign"],["dest"],["date","date"],["status","select",["Prévu","Livré","Distribué"]]]};
+const CROPS=["Riz","Mil","Sorgho","Maïs","Fonio","Niébé","Arachide","Oignon","Échalote","Gombo","Coton","Blé"];
+const T={fr:{sub:"Direction Régionale de l’Agriculture de Mopti",calendrier:"Calendrier agricole",late:"En retard",soon:"À venir",calNone:"Aucune opération en retard ou à venir.",intrants:"Intrants",produits:"Catalogue produits",hist:"Historique d’un produit",bal:"Solde",dupProd:"Ce produit existe déjà dans le catalogue avec la même unité.",dupMov:"Ce mouvement existe déjà (même produit, quantité, date et lieu).",noStock:"Sortie impossible : le stock disponible est de",dupAgri:"Cette ligne existe déjà (même campagne, commune, localité et culture).",noArea:"Indiquez une superficie supérieure à 0 quand la production est renseignée.",hiYield:"Ce rendement dépasse 3 fois la moyenne de cette culture, qui est de",confirmSave:"Vérifiez, puis cliquez de nouveau sur Enregistrer pour confirmer.",move:"Mouvement",stock:"Stock par produit",inq:"Reçu",outq:"Distribué",left:"Restant",depleted:"Stocks bas ou épuisés",alert:"Seuil d’alerte",operation:"Opération",product:"Produit",qty:"Quantité",unit:"Unité",kind:"Catégorie",startD:"Début",endD:"Fin",dest:"Bénéficiaire / lieu",synth:"Synthèse —",printNote:"Pour imprimer ou enregistrer en PDF, utilisez Exporter → PDF dans le menu de cette page.",dashboard:"Tableau de bord",personnel:"Personnel",courriers:"Courriers",missions:"Missions",activites:"Activités",agriculture:"Suivi agricole",rapports:"Rapports",parametres:"Paramètres",
+name:"Nom et prénom",service:"Service / Division",function:"Fonction",phone:"Téléphone",type:"Type",date:"Date",sender:"Expéditeur / Destinataire",subject:"Objet",status:"Statut",purpose:"Objet de la mission",destination:"Destination",start:"Départ",end:"Retour",responsible:"Responsable",campaign:"Campagne (ex. 2026-2027)",circle:"Cercle",commune:"Commune",locality:"Localité",crop:"Culture",area:"Superficie (ha)",production:"Production (t)",yield:"Rendement (t/ha)",
+add:"Ajouter",edit:"Modifier",save:"Enregistrer",cancel:"Annuler",del:"Supprimer",sure:"Confirmer ?",search:"Rechercher…",none:"Aucun enregistrement. Utilisez « Ajouter » pour commencer.",recs:"enregistrement(s)",
+csv:"Exporter en CSV",copy:"Copier",shown:"Sélectionnez le texte ou copiez-le pour l’ouvrir dans Excel (séparateur « ; »).",allc:"Toutes les campagnes",byCrop:"Production par culture (t)",byCircle:"Production par cercle (t)",totArea:"Superficie totale (ha)",totProd:"Production totale (t)",avgYield:"Rendement moyen (t/ha)",recent:"Derniers enregistrements",
+backup:"Sauvegarde et restauration",bk1:"Afficher la sauvegarde",bk2:"Restaurer depuis le texte collé",bkOk:"Données restaurées.",bkErr:"Texte invalide : collez une sauvegarde complète.",reset:"Effacer toutes les données",local:"Les données restent sur cet appareil. Faites une sauvegarde régulièrement ; le partage entre utilisateurs demandera un serveur central.",theme:"Thème"},
+en:{sub:"Regional Directorate of Agriculture, Mopti",calendrier:"Crop calendar",late:"Overdue",soon:"Upcoming",calNone:"No overdue or upcoming operations.",intrants:"Inputs",produits:"Product catalogue",hist:"Product history",bal:"Balance",dupProd:"This product is already in the catalogue with the same unit.",dupMov:"This movement already exists (same product, quantity, date and place).",noStock:"Cannot issue: available stock is",dupAgri:"This row already exists (same season, commune, locality and crop).",noArea:"Enter an area above 0 when production is filled in.",hiYield:"This yield is more than 3 times the average for this crop, which is",confirmSave:"Check it, then click Save again to confirm.",move:"Movement",stock:"Stock by product",inq:"Received",outq:"Distributed",left:"Remaining",depleted:"Low or depleted stock",alert:"Alert threshold",operation:"Operation",product:"Product",qty:"Quantity",unit:"Unit",kind:"Category",startD:"Start",endD:"End",dest:"Recipient / place",synth:"Summary —",printNote:"To print or save as PDF, use Export → PDF in this page’s menu.",dashboard:"Dashboard",personnel:"Staff",courriers:"Correspondence",missions:"Missions",activites:"Activities",agriculture:"Crop monitoring",rapports:"Reports",parametres:"Settings",
+name:"Full name",service:"Service / Division",function:"Position",phone:"Phone",type:"Type",date:"Date",sender:"Sender / Recipient",subject:"Subject",status:"Status",purpose:"Mission purpose",destination:"Destination",start:"Departure",end:"Return",responsible:"Responsible",campaign:"Season (e.g. 2026-2027)",circle:"Circle",commune:"Commune",locality:"Locality",crop:"Crop",area:"Area (ha)",production:"Production (t)",yield:"Yield (t/ha)",
+add:"Add",edit:"Edit",save:"Save",cancel:"Cancel",del:"Delete",sure:"Confirm?",search:"Search…",none:"No records yet. Use “Add” to start.",recs:"record(s)",
+csv:"Export as CSV",copy:"Copy",shown:"Select or copy the text to open it in Excel (“;” separator).",allc:"All seasons",byCrop:"Production by crop (t)",byCircle:"Production by circle (t)",totArea:"Total area (ha)",totProd:"Total production (t)",avgYield:"Average yield (t/ha)",recent:"Recent records",
+backup:"Backup and restore",bk1:"Show backup",bk2:"Restore from pasted text",bkOk:"Data restored.",bkErr:"Invalid text: paste a complete backup.",reset:"Erase all data",local:"Data stays on this device. Back up regularly; sharing between users will need a central server.",theme:"Theme"}};
+let D={},lang="fr",page="dashboard",editing=null,pend=null,out=null,camp="",q="",hist="",warned="";
+try{D=JSON.parse(localStorage.getItem("agriMoptiData")||"{}")}catch(e){D={}}
+K.forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
+const t=k=>T[lang][k]||k;
+const E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>{try{localStorage.setItem("agriMoptiData",JSON.stringify(D))}catch(e){}};
+const fmt=n=>(Math.round(n*100)/100).toLocaleString(lang==="fr"?"fr-FR":"en-GB");
+const ico={dashboard:"🏠",personnel:"👥",courriers:"✉️",missions:"🚙",activites:"📋",agriculture:"🌾",calendrier:"📅",intrants:"📦",produits:"🏷️",rapports:"📊",parametres:"⚙️"};
+function go(p){page=p;editing=null;pend=null;out=null;q="";render()}
+function agriRows(){return D.agriculture.filter(r=>!camp||r.campaign===camp)}
+function yieldOf(r){return +r.area>0?+r.production/+r.area:0}
+function groupSum(rows,key){const m={};rows.forEach(r=>{const g=(r[key]||"—").trim()||"—";m[g]=(m[g]||0)+(+r.production||0)});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8)}
+function bars(list){if(!list.length)return`<div class="empty">${t("none")}</div>`;const mx=Math.max(...list.map(x=>x[1]))||1;return list.map(([n,v])=>`<div class="bar"><span>${E(n)}</span><i style="width:${Math.max(2,v/mx*100)}%"></i><b>${fmt(v)}</b></div>`).join("")}
+function campSel(){const cs=[...new Set(D.agriculture.map(r=>r.campaign).filter(Boolean))].sort().reverse();return`<select aria-label="${t("campaign")}" onchange="camp=this.value;render()"><option value="">${t("allc")}</option>${cs.map(c=>`<option ${c===camp?"selected":""}>${E(c)}</option>`).join("")}</select>`}
+function dash(){
+const rows=agriRows(),A=rows.reduce((s,r)=>s+(+r.area||0),0),P=rows.reduce((s,r)=>s+(+r.production||0),0);
+let all=[];K.forEach(k=>D[k].slice(-2).forEach(x=>all.push([k,x])));all=all.slice(-6).reverse();
+return`<div class="top"><h1>${t("dashboard")}</h1>${campSel()}</div>
+<div class="cards">${["personnel","courriers","missions","activites"].map(k=>`<div class="card"><div>${ico[k]} <span class="mu">${t(k)}</span></div><div class="num">${D[k].length}</div></div>`).join("")}</div>
+<div class="cards"><div class="card"><div class="mu">${t("totArea")}</div><div class="num">${fmt(A)}</div></div><div class="card"><div class="mu">${t("totProd")}</div><div class="num">${fmt(P)}</div></div><div class="card"><div class="mu">${t("avgYield")}</div><div class="num">${A?fmt(P/A):"—"}</div></div><div class="card"><div class="mu">${t("agriculture")}</div><div class="num">${rows.length}</div></div></div>
+<div class="g2"><section class="panel"><h2>${t("byCrop")}</h2>${bars(groupSum(rows,"crop"))}</section><section class="panel"><h2>${t("byCircle")}</h2>${bars(groupSum(rows,"circle"))}</section></div>
+${low()}${cal()}<section class="panel"><h2>${t("recent")}</h2>${all.length?`<ul>${all.map(([k,x])=>`<li>${E(x.subject||x.name||x.purpose||x.crop||"—")} <span class="mu">(${t(k)})</span></li>`).join("")}</ul>`:`<div class="empty">${t("none")}</div>`}</section>`}
+function cal(){const td=new Date().toISOString().slice(0,10),r=D.calendrier.filter(x=>(!camp||x.campaign===camp)&&x.status!=="Réalisée");const late=r.filter(x=>x.endD&&x.endD<td).sort((a,b)=>a.endD<b.endD?-1:1),soon=r.filter(x=>!(x.endD&&x.endD<td)).sort((a,b)=>(a.startD||"")<(b.startD||"")?-1:1).slice(0,5);const li=(x,c,tag)=>`<li style="color:${c}"><b>${tag}</b> ${E(x.operation)} — ${E(x.crop)} <span class="mu">${E(x.startD)} → ${E(x.endD)}${x.circle?" · "+E(x.circle):""}</span></li>`;return`<section class="panel"><h2>${ico.calendrier} ${t("calendrier")}</h2>${late.length||soon.length?`<ul>${late.map(x=>li(x,"var(--red)",t("late"))).join("")}${soon.map(x=>li(x,"inherit",t("soon"))).join("")}</ul>`:`<div class="empty">${t("calNone")}</div>`}</section>`}
+function histBox(){const names=[...new Map(D.intrants.map(r=>[nk(r.product),r.product])).entries()];if(!names.length)return"";let body="";if(hist){const rows=D.intrants.filter(r=>nk(r.product)===hist&&(r.move==="Entrée"||r.move==="Sortie")).sort((a,b)=>(a.date||"")<(b.date||"")?-1:1);let bal=0;body=rows.length?`<table style="margin-top:12px"><thead><tr>${["date","move","qty","dest","campaign","bal"].map(h=>`<th>${t(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>{bal+=(r.move==="Entrée"?1:-1)*(+r.qty||0);return`<tr><td>${E(r.date)}</td><td>${E(r.move)}</td><td>${fmt(+r.qty||0)} ${E(r.unit)}</td><td>${E(r.dest)}</td><td>${E(r.campaign)}</td><td><b>${fmt(bal)}</b></td></tr>`}).join("")}</tbody></table>`:`<div class="empty">${t("none")}</div>`}return`<section class="panel tw"><h2>${t("hist")}</h2><select aria-label="${t("hist")}" onchange="hist=this.value;render()"><option value="">—</option>${names.map(([k,n])=>`<option value="${E(k)}" ${k===hist?"selected":""}>${E(n)}</option>`).join("")}</select>${body}</section>`}
+function fillProd(i){const c=D.produits.find(c=>nk(c.product)===nk(i.value));if(!c)return;const f=i.form;["unit","kind"].forEach(n=>{if(f[n]&&c[n])f[n].value=c[n]})}
+function nk(s){return String(s||"").trim().toLowerCase()}
+function pname(k){const c=D.produits.find(c=>nk(c.product)+"|"+nk(c.unit)===k);if(c)return c.product;const p=k.split("|")[0];return p.charAt(0).toUpperCase()+p.slice(1)}
+function low(){const m={};D.intrants.forEach(r=>{if(r.move!=="Entrée"&&r.move!=="Sortie")return;const k=nk(r.product)+"|"+nk(r.unit);m[k]=(m[k]||0)+(r.move==="Entrée"?1:-1)*(+r.qty||0)});const th={};D.produits.forEach(c=>{if(c.alert!==""&&c.alert!=null)th[nk(c.product)+"|"+nk(c.unit)]=+c.alert});const l=Object.entries(m).filter(([k,v])=>v<=0||(k in th&&v<=th[k]));return l.length?`<section class="panel"><h2>⚠ ${t("depleted")}</h2><ul>${l.map(([k,v])=>{const[p,u]=k.split("|");return`<li style="color:var(--red)"><b>${E(pname(k))}</b> — ${fmt(v)} ${E(u)}${v>0?` <span class="mu">(${t("alert")} ${fmt(th[k])})</span>`:""}</li>`}).join("")}</ul></section>`:""}
+function stock(){const m={};D.intrants.forEach(r=>{const k=nk(r.product)+"|"+nk(r.unit);m[k]=m[k]||[0,0];if(r.move==="Entrée")m[k][0]+=+r.qty||0;else if(r.move==="Sortie")m[k][1]+=+r.qty||0});const l=Object.entries(m);if(!l.length)return"";return`<section class="panel tw"><h2>${t("stock")}</h2><table><thead><tr><th>${t("product")}</th><th>${t("inq")}</th><th>${t("outq")}</th><th>${t("left")}</th></tr></thead><tbody>${l.map(([k,[a,s]])=>{const[p,u]=k.split("|"),r=a-s;return`<tr><td>${E(pname(k))}</td><td>${fmt(a)} ${E(u)}</td><td>${fmt(s)} ${E(u)}</td><td style="${r<0?"color:var(--red);":""}font-weight:600">${r<0?"⚠ ":""}${fmt(r)} ${E(u)}</td></tr>`}).join("")}</tbody></table></section>`}
+function csvOf(k){const fs=F[k].map(f=>f[0]);const extra=k==="agriculture"?[t("yield")]:[];const head=[...fs.map(f=>t(f)),...extra].join(";");const lines=D[k].map(r=>[...fs.map(f=>r[f]),...(k==="agriculture"?[fmt(yieldOf(r))]:[])].map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";"));return[head,...lines].join("\n")}
+function showOut(title,text){out={title,text};render()}
+function outBox(){return out?`<section class="panel"><h2>${E(out.title)}</h2><p class="mu">${t("shown")}</p><textarea id="outta" readonly>${E(out.text)}</textarea><div class="fa" style="margin-top:8px"><button class="s" onclick="out=null;render()">${t("cancel")}</button><button onclick="copyOut()">${t("copy")}</button></div></section>`:""}
+function copyOut(){const ta=document.getElementById("outta");ta.select();try{navigator.clipboard.writeText(ta.value)}catch(e){try{document.execCommand("copy")}catch(_){}}}
+function module(k){
+const fs=F[k],rows=D[k].map((r,i)=>[r,i]).filter(([r])=>(k!=="agriculture"||!camp||r.campaign===camp)&&(!q||Object.values(r).some(v=>String(v).toLowerCase().includes(q))));
+const ag=k==="agriculture";
+return`<div class="top"><div><h1>${t(k)}</h1><div class="mu">${rows.length} ${t("recs")}</div></div><button onclick="editing=-1;render()">＋ ${t("add")}</button></div>
+<div class="tb"><input id="q" value="${E(q)}" placeholder="${t("search")}" oninput="q=this.value.toLowerCase();render(true)" aria-label="${t("search")}">${ag?campSel():""}<button class="s" onclick="showOut(t('csv'),csvOf('${k}'))">${t("csv")}</button></div>
+${outBox()}${k==="intrants"?stock()+histBox():""}${editing!==null?formHTML(k):""}
+<section class="panel tw">${rows.length?`<table><thead><tr>${fs.map(f=>`<th>${t(f[0])}</th>`).join("")}${ag?`<th>${t("yield")}</th>`:""}<th></th></tr></thead><tbody>${rows.map(([r,i])=>`<tr>${fs.map(f=>`<td>${E(r[f[0]])}</td>`).join("")}${ag?`<td>${+r.area>0?fmt(yieldOf(r)):"—"}</td>`:""}<td><div class="acts"><button class="s" onclick="editing=${i};render()">${t("edit")}</button><button class="d" onclick="rm('${k}',${i})">${pend===k+i?t("sure"):t("del")}</button></div></td></tr>`).join("")}</tbody></table>`:`<div class="empty">${t("none")}</div>`}</section>`}
+function formHTML(k){
+const r=editing>=0?D[k][editing]:{};
+return`<section class="panel"><h2>${editing>=0?t("edit"):t("add")} — ${t(k)}</h2><form onsubmit="saveRow(event,'${k}')">${F[k].map(([n,ty,o])=>`<label>${t(n)}${ty==="select"?`<select name="${n}" required>${o.map(v=>`<option ${r[n]===v?"selected":""}>${v}</option>`).join("")}</select>`:`<input name="${n}" type="${ty||"text"}" value="${E(r[n])}" ${ty==="number"?'min="0" step="any"':""} ${n==="crop"?'list="crops"':n==="product"&&k==="intrants"?'list="prods"':""} ${n==="alert"?"":"required"} ${n==="product"&&k==="intrants"?'oninput="fillProd(this)"':""}>`}</label>`).join("")}<datalist id="crops">${CROPS.map(c=>`<option>${c}</option>`).join("")}</datalist><datalist id="prods">${D.produits.map(p=>`<option>${E(p.product)}</option>`).join("")}</datalist><p id="ferr" role="alert" style="color:var(--red);grid-column:1/-1;margin:0"></p><div class="fa"><button type="button" class="s" onclick="editing=null;render()">${t("cancel")}</button><button>${t("save")}</button></div></form></section>`}
+function check(k,o){const ex=D[k].filter((_,i)=>i!==editing);if(k==="produits"&&ex.some(c=>nk(c.product)===nk(o.product)&&nk(c.unit)===nk(o.unit)))return t("dupProd");if(k==="intrants"){const same=(a,b)=>["product","move","qty","unit","date","dest"].every(f=>nk(a[f])===nk(b[f]));if(ex.some(r=>same(r,o)))return t("dupMov");if(o.move==="Sortie"){const s=ex.filter(r=>nk(r.product)===nk(o.product)&&nk(r.unit)===nk(o.unit)).reduce((a,r)=>a+(r.move==="Entrée"?1:r.move==="Sortie"?-1:0)*(+r.qty||0),0);if(+o.qty>s)return t("noStock")+" "+fmt(s)+" "+o.unit+"."}}if(k==="agriculture"){if(ex.some(r=>["campaign","commune","locality","crop"].every(f=>nk(r[f])===nk(o[f]))))return t("dupAgri");if(!(+o.area>0)&&+o.production>0)return t("noArea");const ys=ex.filter(r=>nk(r.crop)===nk(o.crop)&&+r.area>0).map(yieldOf);if(ys.length>=3&&+o.area>0){const av=ys.reduce((a,b)=>a+b,0)/ys.length;if(av>0&&+o.production/+o.area>3*av)return"~"+t("hiYield")+" "+fmt(av)+" t/ha."}}return""}
+function saveRow(e,k){e.preventDefault();const o=Object.fromEntries(new FormData(e.target).entries());const msg=check(k,o);if(msg){const w=msg[0]==="~",key=JSON.stringify(o);if(!w||warned!==key){if(w)warned=key;document.getElementById("ferr").textContent=w?msg.slice(1)+" "+t("confirmSave"):msg;return}}if(editing>=0)D[k][editing]={...D[k][editing],...o};else{o.createdAt=new Date().toISOString();D[k].push(o)}editing=null;save();render()}
+function rm(k,i){if(pend===k+i){D[k].splice(i,1);pend=null;save()}else{pend=k+i;setTimeout(()=>{if(pend===k+i){pend=null;render(true)}},4000)}render(true)}
+function synth(){const m={};agriRows().forEach(r=>{const c=(r.crop||"—").trim();m[c]=m[c]||[0,0];m[c][0]+=+r.area||0;m[c][1]+=+r.production||0});const l=Object.entries(m).sort((a,b)=>b[1][1]-a[1][1]);return`<section class="panel tw"><h2>${t("synth")} ${E(camp||t("allc"))}</h2>${l.length?`<table><thead><tr><th>${t("crop")}</th><th>${t("area")}</th><th>${t("production")}</th><th>${t("yield")}</th></tr></thead><tbody>${l.map(([c,[a,p]])=>`<tr><td>${E(c)}</td><td>${fmt(a)}</td><td>${fmt(p)}</td><td>${a?fmt(p/a):"—"}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">${t("none")}</div>`}</section>`}
+function reports(){
+return`<div class="top"><h1>${t("rapports")}</h1>${campSel()}</div><div class="note">${t("printNote")}</div>${synth()}<section class="panel"><div class="cards">${K.map(k=>`<div class="card"><div class="mu">${t(k)}</div><div class="num">${D[k].length}</div></div>`).join("")}</div><div class="tb">${K.map(k=>`<button class="s" onclick="showOut('${t(k)}',csvOf('${k}'))">${t("csv")} — ${t(k)}</button>`).join("")}</div></section>${outBox()}`}
+function settings(){
+return`<div class="top"><h1>${t("parametres")}</h1></div><section class="panel"><h2>${t("backup")}</h2><div class="note">${t("local")}</div><div class="tb"><button class="s" onclick="showOut(t('bk1'),JSON.stringify(D))">${t("bk1")}</button></div>${outBox()}<h2 style="margin-top:16px">${t("bk2")}</h2><textarea id="rs" aria-label="${t("bk2")}"></textarea><div class="tb" style="margin-top:8px"><button onclick="restore()">${t("bk2")}</button><span id="msg" class="mu" role="status"></span></div></section>
+<section class="panel"><button class="d" onclick="wipe()">${pend==="wipe"?t("sure"):t("reset")}</button></section>`}
+function restore(){const m=document.getElementById("msg");try{const o=JSON.parse(document.getElementById("rs").value);if(!K.some(k=>Array.isArray(o[k])))throw 0;K.forEach(k=>D[k]=Array.isArray(o[k])?o[k]:[]);save();render();document.getElementById("msg").textContent=t("bkOk")}catch(e){m.textContent=t("bkErr")}}
+function wipe(){if(pend==="wipe"){K.forEach(k=>D[k]=[]);pend=null;save()}else{pend="wipe";setTimeout(()=>{if(pend==="wipe"){pend=null;render(true)}},4000)}render(true)}
+function render(keep){
+document.documentElement.lang=lang;document.getElementById("sub").textContent=t("sub");
+document.getElementById("nav").innerHTML=Object.keys(ico).map(p=>`<button class="${p===page?"on":""}" onclick="go('${p}')">${ico[p]} <span>${t(p)}</span></button>`).join("");
+const m=document.getElementById("main"),f=keep&&document.activeElement&&document.activeElement.id==="q";
+m.innerHTML=page==="dashboard"?dash():page==="rapports"?reports():page==="parametres"?settings():module(page);
+if(f){const i=document.getElementById("q");i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+document.getElementById("lang").addEventListener("change",e=>{lang=e.target.value;render()});
+render();
+</script>
+</body>
+</html>
